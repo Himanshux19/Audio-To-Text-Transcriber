@@ -1,130 +1,157 @@
 # 🎧 AI Audio Transcriber
 
-AI-powered **audio-to-text transcription web application** that converts speech into text using a **React frontend** and **Spring Boot backend**. Users can upload audio files and receive accurate text transcriptions powered by AI speech recognition APIs.
+An AI-powered **audio-to-text transcription web application** that converts spoken audio into text using a modern **React frontend** and **Spring Boot backend**.
 
+Users can upload audio files, which are processed through an AI-powered speech-to-text service to generate accurate transcriptions through a simple and responsive web interface.
 
-# 🚀 Features
+## 🚀 Features
 
-* Upload audio files for transcription
-* Convert speech to text using AI
-* Modern responsive UI
-* Full-stack architecture (React + Spring Boot)
-* Loading indicator while processing audio
-* REST API integration
-* Clean and responsive user interface
+* 🎙️ **Audio File Upload** — Upload audio files for transcription.
+* 🤖 **AI-Powered Transcription** — Convert speech into text using AI speech recognition.
+* ⚡ **REST API Integration** — Seamless communication between the React frontend and Spring Boot backend.
+* ⏳ **Processing Indicator** — Displays a loading state while the audio is being processed.
+* 📱 **Responsive UI** — Clean interface optimized for different screen sizes.
+* 🏗️ **Full-Stack Architecture** — Separate React frontend and Spring Boot backend.
+* 🔗 **AI API Integration** — Supports integration with speech-to-text APIs such as Whisper, Groq, or OpenAI.
 
+## 🏗️ Project Architecture
 
-# 🏗️ Project Architecture
-
+```text
+┌──────────────────────┐
+│    React Frontend    │
+│     (Vite + Axios)   │
+└──────────┬───────────┘
+           │
+           │ HTTP / REST API
+           ▼
+┌──────────────────────┐
+│   Spring Boot API    │
+│      (Java)          │
+└──────────┬───────────┘
+           │
+           │ API Request
+           ▼
+┌──────────────────────┐
+│ Speech-to-Text API   │
+│  Whisper / Groq /    │
+│       OpenAI         │
+└──────────┬───────────┘
+           │
+           │ Transcription
+           ▼
+┌──────────────────────┐
+│  Transcription Text  │
+│    → React UI        │
+└──────────────────────┘
 ```
-Client (React)
-      │
-      ▼
-Spring Boot REST API
-      │
-      ▼
-AI Speech-to-Text API
-      │
-      ▼
-Transcription Result
-```
 
-# 🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 ### Frontend
 
-* React
-* Axios
-* CSS
-* Vite
+* **React** — User interface
+* **Vite** — Frontend build tool
+* **Axios** — HTTP client for API communication
+* **CSS** — Styling and responsive design
 
 ### Backend
 
-* Spring Boot
-* Java
-* REST API
-* Maven
+* **Java** — Backend programming language
+* **Spring Boot** — REST API and application framework
+* **Maven** — Dependency and build management
+* **REST API** — Frontend/backend communication
 
 ### AI Integration
 
-* Speech-to-Text API (Whisper / Groq / OpenAI)
+* **Whisper / Groq / OpenAI Speech-to-Text API** — AI-powered audio transcription
 
-# 📂 Project Structure
+## 📂 Project Structure
 
-```
-Directory structure:
-└── ai-audio-transcriber/
+```text
+ai-audio-transcriber/
+│
+├── README.md
+│
+├── Audio-Transcriber/
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── pom.xml
+│   │
+│   ├── .mvn/
+│   │   └── wrapper/
+│   │       └── maven-wrapper.properties
+│   │
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   └── com/
+│       │   │       └── audioTranscriber/
+│       │   │           ├── Application.java
+│       │   │           ├── TranscriptionController.java
+│       │   │           └── WebConfig.java
+│       │   │
+│       │   └── resources/
+│       │       └── application.properties
+│       │
+│       └── test/
+│           └── java/
+│               └── com/
+│                   └── audioTranscriber/
+│                       └── ApplicationTests.java
+│
+└── audio-transcriber-frontend/
     ├── README.md
-    ├── Audio-Transcriber/
-    │   ├── mvnw
-    │   ├── mvnw.cmd
-    │   ├── pom.xml
-    │   ├── src/
-    │   │   ├── main/
-    │   │   │   ├── java/
-    │   │   │   │   └── com/
-    │   │   │   │       └── audioTranscriber/
-    │   │   │   │           ├── Application.java
-    │   │   │   │           ├── TranscriptionController.java
-    │   │   │   │           └── WebConfig.java
-    │   │   │   └── resources/
-    │   │   │       └── application.properties
-    │   │   └── test/
-    │   │       └── java/
-    │   │           └── com/
-    │   │               └── audioTranscriber/
-    │   │                   └── ApplicationTests.java
-    │   └── .mvn/
-    │       └── wrapper/
-    │           └── maven-wrapper.properties
-    └── audio-transcriber-frontend/
-        ├── README.md
-        ├── eslint.config.js
-        ├── index.html
-        ├── package.json
-        ├── vite.config.js
-        └── src/
-            ├── App.css
-            ├── App.jsx
-            ├── AudioUploader.jsx
-            ├── index.css
-            └── main.jsx
-
+    ├── eslint.config.js
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    │
+    └── src/
+        ├── App.css
+        ├── App.jsx
+        ├── AudioUploader.jsx
+        ├── index.css
+        └── main.jsx
 ```
 
+## ⚙️ Installation & Setup
 
-# ⚙️ Installation & Setup
-
-## 1️⃣ Clone the Repository
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/himanshux19/ai-audio-transcriber.git
 cd ai-audio-transcriber
 ```
 
-## 2️⃣ Backend Setup (Spring Boot)
+### 2️⃣ Start the Backend
 
-Navigate to backend folder:
+Navigate to the Spring Boot backend:
 
 ```bash
 cd Audio-Transcriber
 ```
 
-Run the backend server:
+Start the application:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Backend runs on:
+On Windows:
 
+```bash
+mvnw.cmd spring-boot:run
 ```
+
+The backend will be available at:
+
+```text
 http://localhost:8080
 ```
 
-## 3️⃣ Frontend Setup (React)
+### 3️⃣ Start the Frontend
 
-Navigate to frontend folder:
+Open a new terminal and navigate to the frontend:
 
 ```bash
 cd audio-transcriber-frontend
@@ -136,49 +163,68 @@ Install dependencies:
 npm install
 ```
 
-Run the frontend:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Frontend runs on:
+The frontend will be available at:
 
-```
+```text
 http://localhost:5173
 ```
 
-# 🔐 Environment Variables
+## 🔐 Environment Variables
 
-API keys are **not included in this repository** for security.
+API credentials are **not included in this repository** for security reasons.
 
-Create a `.env` file and add:
+Configure the required API key in your environment according to the speech-to-text provider you are using.
 
-```
+For OpenAI:
+
+```text
 OPENAI_API_KEY=your_api_key_here
 ```
 
-or
+For Groq:
 
-```
+```text
 GROQ_API_KEY=your_api_key_here
 ```
 
-# 📸 Demo
+> ⚠️ Never commit API keys, credentials, or other sensitive configuration to GitHub.
 
-Upload an audio file → AI processes the speech → Text transcription appears instantly.
+## 📸 Demo
 
-<img width="1365" height="626" alt="image" src="https://github.com/user-attachments/assets/2c02c5f3-cf71-4827-9fd9-a9afb8e3db6b" />
+The application provides a simple workflow:
 
-# 💡 Future Improvements
+```text
+Upload Audio
+     ↓
+Audio Processing
+     ↓
+AI Speech Recognition
+     ↓
+Generated Transcription
+```
 
-* Real-time microphone transcription
-* Download transcript feature
-* Copy-to-clipboard button
-* Multi-language support
-* Drag-and-drop audio upload
+### Application Preview
 
-# 👨‍💻 Author
+<img width="1365" height="626" alt="AI Audio Transcriber" src="https://github.com/user-attachments/assets/2c02c5f3-cf71-4827-9fd9-a9afb8e3db6b" />
+
+## 🔮 Future Improvements
+
+Planned enhancements include:
+
+* 🎤 **Real-Time Microphone Transcription**
+* 📥 **Download Transcript**
+* 📋 **Copy-to-Clipboard**
+* 🌍 **Multi-Language Transcription**
+* 🖱️ **Drag-and-Drop Audio Upload**
+* 🎧 **Improved Audio Format Support**
+
+## 👨‍💻 Author
 
 **Himanshu Singh**
 
